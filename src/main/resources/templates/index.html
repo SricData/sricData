@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Greeting Page</title>
+        <!-- Incorrect: Script using jQuery is loaded before jQuery -->
+    <script src="my-script.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.9/dist/css/bootstrap-select.min.css">
+        <link href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap-table/1.15.5/bootstrap-table.css}" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/messenger/1.5.0/css/messenger.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/messenger/1.5.0/css/messenger-theme-future.min.css" />
+        <link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css" rel="stylesheet">
+        <link th:href="@{/webjars/AdminLTE/3.0.0/plugins/toastr/toastr.css}" rel="stylesheet" type="text/css"/>
+
+        <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.9/dist/js/bootstrap-select.min.js"></script>
+        <script th:src="@{/webjars/bootstrap-table/1.15.5/bootstrap-table.js}" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/messenger/1.5.0/js/messenger.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/messenger/1.5.0/js/messenger-theme-future.min.js"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9.5.4/dist/sweetalert2.all.min.js"></script>
+        <script th:src="@{/webjars/AdminLTE/3.0.0/plugins/toastr/toastr.min.js}" type="text/javascript"></script>
+        <link rel="stylesheet" th:href="@{/webjars/AdminLTE/3.0.0/plugins/pace-progress/themes/red/pace-theme-flat-top.css}">
+        <script th:src="@{/webjars/AdminLTE/3.0.0/plugins/pace-progress/pace.js}"></script>
+        <script src="/js/generateCommonForm.js" ></script>
+        <script  src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.26.0/moment.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.6/dist/loadingoverlay.min.js" type="text/javascript"></script>
+    <style>
+        body {font-family: Arial, sans-serif; text-align: center;}
+        .container {margin-top: 100px;}
+        .greeting {font-size: 24px; margin-bottom: 20px;}
+        .button {
+            padding: 10px 20px; background: #007bff; color: #fff;
+            border: none; border-radius: 4px; cursor: pointer;
+        }
+        .button:hover {background: #0056b3;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="greeting" th:text="${message}"></h1>
+    <!--<button class="button" onclick="sayHello()">Say Hello</button>-->
+    <div id="upload_download_div" class="input-group d-none">
+        <div class="form-group  form-inline col-12 col-lg-12 col-md-6 col-sm-8  offset-lg-3 offset-md-3 offset-sm-2" align="center">                    
+            <form id="upload_datasheet" method="post" enctype="multipart/form-data">
+                <input type="file" class="filestyle form-control" data-buttonBefore="true"  id="upload_file" name="upload_file"/>&nbsp;&nbsp;
+            </form>
+            <button id="upload_btn" class="btn btn-sm btn-success" title="Upload in the same format as downloaded" data-placement="right" onclick="uploadData()"><span class="fa fa-arrow-up"></span>&nbsp;&nbsp;Upload Excel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+//    function sayHello() { alert('Hello, there!'); }
+    
+function uploadData() {
+//    alert();
+    var url = "SampleCsvUpload";
+    var formData = new FormData($('#upload_datasheet')[0]);
+    var request = $.ajax({
+        url: url,
+        type: "POST",
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false,
+        beforeSend: function () {
+            $("#overlay").removeClass("d-none");
+        },
+        success: function (json) {
+            Swal.fire({
+                icon: 'success',
+                title: json.css,
+                text: json.message
+            });
+            $('#candidateListTable').bootstrapTable('refresh');
+            $("#upload_datasheet").trigger("reset");
+        },
+        error: function (xhr, status, error) {
+            console.error("Error during upload: ", error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Upload Failed',
+                text: error
+            });
+        }
+    });
+}
+    
+</script>
+</html>
