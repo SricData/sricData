@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <script type="importmap">
+	{
+		"imports": {
+			"bootstrap": "/npm/bootstrap",
+			"@popperjs/core": "/npm/@popperjs/core",
+			"htmx": "/npm/htmx.org"
+		}
+	}
+        </script>
+        <script type="module">
+                import 'bootstrap';
+                import 'htmx';
+        </script>
+
+
+
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>Demo</title>
+	<meta name="description" content="" />
+	<meta name="viewport" content="width=device-width" />
+	<base href="/" />
+</head>
+
+<body>
+	<header>
+		<h1>Demo</h1>
+                <nav class="nav nav-tabs">
+                        <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#message" href="#">Message</a>
+                        <a class="nav-link" data-bs-toggle="tab" data-bs-target="#stream" href="#">Stream</a>
+                </nav>
+	</header>
+	<main>
+            <div class="tab-content">
+                <div class="container">
+                    <div id="greeting">Hello World</div>
+                    <input id="name" name="value" type="text" />
+                    <button hx-post="/greet" hx-target="#greeting" hx-include="#name">Greet</button>
+                </div>
+                <div class="tab-pane fade" id="stream" role="tabpanel">
+                        <div class="container">
+                                <div id="load">Nothing here yet...</div>
+                        </div>
+                </div>
+            </div>
+        </main>
+
+
+</body>
+
+</html>
